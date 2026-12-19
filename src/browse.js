@@ -112,6 +112,33 @@ webix.ready(function () {
     width: 300,
     elements: species_select,
   });
+  if (document.getElementById("tissue_select_div")) {
+    new webix.ui({
+      css: "",
+      container: "tissue_select_div",
+      id: "tissue_select_form",
+      view: "form",
+      scroll: false,
+      width: 300,
+      elements: [
+        {
+          view: "label",
+          label: "Select tissue:",
+        },
+        {
+          view: "select",
+          css: "browse-select",
+          name: "tissue",
+          options: [
+            {id: 0, value: "Select tissue"},
+            {id: "Bone", value: "Bone"},
+            {id: "Liver", value: "Liver"},
+            {id: "Blood", value: "Blood"},
+          ],
+        },
+      ],
+    });
+  }
   $$("species_select_form").elements["species"].attachEvent(
     "onChange",
     function (newv, oldv) {
