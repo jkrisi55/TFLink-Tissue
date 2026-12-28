@@ -142,6 +142,11 @@ webix.ready(function () {
   $$("species_select_form").elements["species"].attachEvent(
     "onChange",
     function (newv, oldv) {
+      if (!newv || newv === "select-organism") {
+        dtable.clearAll();
+        dtable.hide();
+        return;
+      }
       $$("dtable").showProgress({
         type: "bottom",
         delay: 3000,
