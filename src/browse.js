@@ -87,7 +87,7 @@ webix.ready(function () {
         var item = dtable.getItem(id.row);
         window.open(
           item.protein_url ||
-            "protein/" + item.uniprot_id.toLowerCase() + "/"
+            "/browse/" + item.uniprot_id.toLowerCase() + "/"
         );
       },
     },

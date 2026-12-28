@@ -20,7 +20,7 @@ $(document).ready(function () {
                   },
                 ],
                 template: function (obj) {
-                  return `<a href='/protein/${obj.data1.toLowerCase()}/' target='_blank'>${
+                  return `<a href='/browse/${obj.data1.toLowerCase()}/' target='_blank'>${
                     obj.data0
                   }</a>`;
                 },
@@ -151,7 +151,7 @@ $(document).ready(function () {
                   },
                 ],
                 template: function (obj) {
-                  return `<a href='/protein/${obj.data1.toLowerCase()}/' target='_blank'>${
+                  return `<a href='/browse/${obj.data1.toLowerCase()}/' target='_blank'>${
                     obj.data0
                   }</a>`;
                 },

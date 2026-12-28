@@ -1,4 +1,7 @@
 baseURL = "/"
 languageCode = "en-us"
 title = "TFLink"
-disableKinds = ["RSS", "taxonomy", "taxonomyTerm"]
+disableKinds = ["RSS", "taxonomy", "taxonomyTerm", "section"]
+
+[permalinks]
+  protein = "/browse/:title/"

@@ -339,7 +339,7 @@ div.tocify {
 </div>
 <div id="the-input-data" class="section level1" number="2">
 <h1 number="2"><span class="header-section-number">2</span> The input data</h1>
-<p>Let’s download the <a href="https://tflink.net/protein/p18146/"><em>binding site table</em> of human <strong>EGR1</strong> transcription factor</a> from the <a href="https://tflink.net/">TFLink</a> website, and read it in to <code>R</code> with the <code>read_tsv</code> command of the <code>tidyverse</code> package.</p>
+<p>Let’s download the <a href="https://tflink.net/browse/p18146/"><em>binding site table</em> of human <strong>EGR1</strong> transcription factor</a> from the <a href="https://tflink.net/">TFLink</a> website, and read it in to <code>R</code> with the <code>read_tsv</code> command of the <code>tidyverse</code> package.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>EGR1_BS_tab <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;TFLink_P18146_TFBS_annot_v1.0.tsv&quot;</span>)</span></code></pre></div>
 <p>Let’s see the first few rows of the binding site table.</p>
@@ -800,7 +800,7 @@ div.tocify {
 <p>Now we have two choices to investigate the binding sites with the <a href="https://software.broadinstitute.org/software/igv/">IGV genome viewer</a>:</p>
 <ol style="list-style-type: decimal">
 <li>Reading in the transcription factor binding site <strong>BAM</strong> file (created above) as a “<em>read</em>” track.</li>
-<li>Reading in the transcription factor binding site <strong>GFF3</strong> file (downloaded from the <a href="https://tflink.net/protein/p18146/">corresponding TFLink entry page</a>) as an “<em>annotation</em>” track.</li>
+<li>Reading in the transcription factor binding site <strong>GFF3</strong> file (downloaded from the <a href="https://tflink.net/browse/p18146/">corresponding TFLink entry page</a>) as an “<em>annotation</em>” track.</li>
 </ol>
 <p>Let’s do both!</p>
 <p>First we need to index the <strong>BAM</strong> file using the <a href="https://github.com/samtools/samtools">samtools</a> software.</p>
@@ -826,7 +826,7 @@ div.tocify {
 <li>There is a shorter (13bp) binding site on the reverse strand (colored with light blue) in the putative promoter region of gene <strong>ANAPC2</strong>.</li>
 <li>At the “annotation” track area we see the similar picture but the orientation is showed by white arrows on the binding sites.</li>
 </ol>
-<p>Just to double check these findings by using an independent source of information: we can download the <a href="https://tflink.net/protein/p18146/"><em>target gene interaction table</em> of the <strong>EGR1</strong> transcription factor</a> from the <a href="https://tflink.net/">TFLink</a> website, and we can look up these two genes among the target genes. Then indeed, we will find both the <strong>SSNA1</strong> and the <strong>ANAPC2</strong> genes among the target genes. Both evidences were inferred by chromatin immunoprecipitation assays:</p>
+<p>Just to double check these findings by using an independent source of information: we can download the <a href="https://tflink.net/browse/p18146/"><em>target gene interaction table</em> of the <strong>EGR1</strong> transcription factor</a> from the <a href="https://tflink.net/">TFLink</a> website, and we can look up these two genes among the target genes. Then indeed, we will find both the <strong>SSNA1</strong> and the <strong>ANAPC2</strong> genes among the target genes. Both evidences were inferred by chromatin immunoprecipitation assays:</p>
 <p>Quitting from lines 375-378 (TFLink_Use_Case_3_Binding_Sites_of_EGR1.Rmd) Error: ‘2_target_genes.tsv’ does not exist in current working directory (‘/home/barizona/Eszter/Kutatas/TF/use_cases_for_paper/UC3_binding_sites_EGR1’).</p>
 </div>
 <div id="environment" class="section level1" number="7">
