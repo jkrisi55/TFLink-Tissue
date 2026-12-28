@@ -84,8 +84,10 @@ webix.ready(function () {
     hover: "browse_row_hover",
     on: {
       onItemClick: function (id, e, trg) {
+        var item = dtable.getItem(id.row);
         window.open(
-          "protein/" + dtable.getItem(id.row).uniprot_id.toLowerCase() + "/"
+          item.protein_url ||
+            "protein/" + item.uniprot_id.toLowerCase() + "/"
         );
       },
     },
@@ -112,6 +114,19 @@ webix.ready(function () {
     width: 300,
     elements: species_select,
   });
+  var species_control = $$("species_select_form").elements["species"];
+  var tissues_by_species = {
+    Homo_sapiens: [
+      {id: "Bone", value: "Bone"},
+      {id: "Liver", value: "Liver"},
+      {id: "Blood", value: "Blood"},
+    ],
+    Mus_musculus: [
+      {id: "Bone", value: "Bone"},
+      {id: "Liver", value: "Liver"},
+    ],
+  };
+  var tissue_select = null;
   if (document.getElementById("tissue_select_div")) {
     new webix.ui({
       css: "",
@@ -129,33 +144,61 @@ webix.ready(function () {
           view: "select",
           css: "browse-select",
           name: "tissue",
-          options: [
-            {id: 0, value: "Select tissue"},
-            {id: "Bone", value: "Bone"},
-            {id: "Liver", value: "Liver"},
-            {id: "Blood", value: "Blood"},
-          ],
+          value: "select-tissue",
+          disabled: true,
+          options: [{id: "select-tissue", value: "Select tissue"}],
         },
       ],
     });
-  }
-  $$("species_select_form").elements["species"].attachEvent(
-    "onChange",
-    function (newv, oldv) {
-      if (!newv || newv === "select-organism") {
-        dtable.clearAll();
+    tissue_select = $$("tissue_select_form").elements["tissue"];
+    tissue_select.attachEvent("onChange", function (newv) {
+      var species = species_control.getValue().replace(/\s+/g, "_");
+      var tissue_data =
+        species === "Homo_sapiens" && newv === "Bone"
+          ? window.browseTissueData
+          : null;
+      dtable.clearAll();
+      if (!tissue_data || !tissue_data.length) {
         dtable.hide();
         return;
       }
-      $$("dtable").showProgress({
-        type: "bottom",
-        delay: 3000,
-        hide: true,
-      });
+      dtable.parse(tissue_data, "json");
+      dtable.show();
+      dtable.refresh();
+    });
+  }
+  species_control.attachEvent("onChange", function (newv) {
+    if (tissue_select) {
+      var species_id = (newv || "").replace(/\s+/g, "_");
+      var available_tissues = tissues_by_species[species_id] || [];
+      var tissue_options = [
+        {id: "select-tissue", value: "Select tissue"},
+      ].concat(available_tissues);
+      tissue_select.define("options", tissue_options);
+      tissue_select.refresh();
+      tissue_select.setValue("select-tissue");
+      if (available_tissues.length) {
+        tissue_select.enable();
+      } else {
+        tissue_select.disable();
+      }
       dtable.clearAll();
-      dtable.load("data/browse_tables/" + newv + "_browse.csv", "csv");
-      $$("dtable").show();
-      $$("dtable").refresh();
+      dtable.hide();
+      return;
     }
-  );
+    if (!newv || newv === "select-organism") {
+      dtable.clearAll();
+      dtable.hide();
+      return;
+    }
+    $$("dtable").showProgress({
+      type: "bottom",
+      delay: 3000,
+      hide: true,
+    });
+    dtable.clearAll();
+    dtable.load("data/browse_tables/" + newv + "_browse.csv", "csv");
+    $$("dtable").show();
+    $$("dtable").refresh();
+  });
 });

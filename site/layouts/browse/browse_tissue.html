@@ -18,6 +18,24 @@
   $('#nav_browse_tissue').addClass('navbar-active');
 </script>
 
+{{ $tissueProteins := where .Site.RegularPages "Section" "protein_human_bone" }}
+<script>
+  window.browseTissueData = [
+    {{- range $index, $protein := $tissueProteins }}
+      {{- if $index }},{{ end }}
+      {
+        "data0": {{ $protein.Params.protein_name | default "" | jsonify | safeJS }},
+        "data1": {{ $protein.Params.uniprot_accession | default "" | jsonify | safeJS }},
+        "data2": {{ $protein.Params.ncbi_gene_id | default "" | jsonify | safeJS }},
+        "data3": {{ $protein.Params.function | default "" | jsonify | safeJS }},
+        "data4": "",
+        "data5": {{ $protein.Params.number_of_interactions | default "" | jsonify | safeJS }},
+        "protein_url": {{ $protein.RelPermalink | jsonify | safeJS }}
+      }
+    {{- end }}
+  ];
+</script>
+
 {{ $script := .Site.Data.webpack.browse }} {{ with $script.js }}
 <script src="{{ relURL . }}"></script>
 {{ end }} {{ end }}
